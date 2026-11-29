@@ -127,6 +127,31 @@ Group 10 · AB-Bind
 Luis Sebastian Galán, Laura Grenaa Jensen, Taniya Dey and Thota Kanishka Rao
 :::
 
+## Introduction · Why do mutations matter for binding? {.text-slide}
+
+::: {.three-up}
+::: {.step}
+<div class="subhead" role="heading" aria-level="3">Antibodies bind antigens</div>
+
+An antibody recognises its target through a binding interface made of amino acids, mainly in its CDR regions.
+:::
+
+::: {.step}
+<div class="subhead" role="heading" aria-level="3">Mutations change binding</div>
+
+A single amino acid change can make binding weaker or stronger. **ΔΔG** measures that change in kcal/mol.
+:::
+
+::: {.step}
+<div class="subhead" role="heading" aria-level="3">Tools predict ΔΔG</div>
+
+Computational methods estimate ΔΔG without new experiments. How well do they match measured values?
+:::
+:::
+
+::: {.note-line}
+**Alanine substitution** removes most of a residue’s side chain. A large positive ΔΔG suggests that the residue mattered for binding.
+:::
 
 ## Materials · What’s in AB-Bind? {.text-slide}
 
@@ -158,6 +183,27 @@ Each record links a mutation to a complex. Some records contain multiple substit
 [Sirin et al., *Protein Science* (2016)](https://pubmed.ncbi.nlm.nih.gov/26473627/) · [AB-Bind source data](https://github.com/sarahsirin/AB-Bind-Database)
 :::
 
+## Materials · Variables and tools {.text-slide}
+
+::: {.two-up}
+::: {.question}
+<div class="subhead" role="heading" aria-level="3">Data we used</div>
+
+- **Experimental ΔΔG** (kcal/mol) for each mutation
+- **Mutation:** complex (PDB ID), chain, position, original and new amino acid
+- **Assay pH** and **PDB pH**
+- **Predicted ΔΔG** from six methods: FoldX, Rosetta, Discovery Studio, STATIUM, dFIRE and DDFIRE
+:::
+
+::: {.question}
+<div class="subhead" role="heading" aria-level="3">Tools and code</div>
+
+- **R**, tidyverse and Quarto
+- One Quarto file per step: load, clean, augment, describe, then the analyses
+- **Git and GitHub** for shared work in `group_10_project`
+- Entries without an antibody–antigen interface were removed after checking the PDB entries
+:::
+:::
 
 ## Methods · From raw files to analysis data {.text-slide}
 
@@ -313,6 +359,34 @@ Adding chemistry improved model fit (p = 0.0018).
 :::
 :::
 
+## Conclusion · What the data tell us {.text-slide}
+
+::: {.two-up}
+::: {.result}
+<div class="subhead" role="heading" aria-level="3">Predicting ΔΔG</div>
+
+::: {.value}
+0.32
+:::
+
+Highest Spearman correlation (Discovery Studio; FoldX 0.27). All six methods followed the experiment only weakly: the highest R² was about 7%.
+:::
+
+::: {.result}
+<div class="subhead" role="heading" aria-level="3">Alanine substitutions</div>
+
+::: {.value}
++0.98 <span class="unit">kcal/mol</span>
+:::
+
+Aromatic compared with polar residues, adjusted for chain and structure (positive: +0.79). Tryptophan (2.52, n = 12) and tyrosine (1.86, n = 47) had high mean ΔΔG.
+:::
+:::
+
+::: {.note-line .muted}
+
+**Limits:** 26 values sit at the +8 kcal/mol cap, and some groups are small (cysteine: one measurement). **Next:** test whether prediction error depends on the chain, and repeat the alanine analysis by pH.
+:::
 
 ## What did we learn? {.closing background-color="#17283c"}
 
