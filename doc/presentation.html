@@ -1252,6 +1252,32 @@ What happens when we substitute alanine?
 <p>Luis Sebastian Galán, Laura Grenaa Jensen, Taniya Dey and Thota Kanishka Rao</p>
 </div>
 </section>
+<section id="introduction-why-do-mutations-matter-for-binding" class="slide level2 text-slide">
+<h2>Introduction · Why do mutations matter for binding?</h2>
+<div class="three-up">
+<div class="step">
+<div class="subhead" role="heading" aria-level="3">
+Antibodies bind antigens
+</div>
+<p>An antibody recognises its target through a binding interface made of amino acids, mainly in its CDR regions.</p>
+</div>
+<div class="step">
+<div class="subhead" role="heading" aria-level="3">
+Mutations change binding
+</div>
+<p>A single amino acid change can make binding weaker or stronger. <strong>ΔΔG</strong> measures that change in kcal/mol.</p>
+</div>
+<div class="step">
+<div class="subhead" role="heading" aria-level="3">
+Tools predict ΔΔG
+</div>
+<p>Computational methods estimate ΔΔG without new experiments. How well do they match measured values?</p>
+</div>
+</div>
+<div class="note-line">
+<p><strong>Alanine substitution</strong> removes most of a residue’s side chain. A large positive ΔΔG suggests that the residue mattered for binding.</p>
+</div>
+</section>
 <section id="materials-whats-in-ab-bind" class="slide level2 text-slide">
 <h2>Materials · What’s in AB-Bind?</h2>
 <div class="three-up">
@@ -1273,6 +1299,33 @@ What happens when we substitute alanine?
 </div>
 <div class="source">
 <p><a href="https://pubmed.ncbi.nlm.nih.gov/26473627/">Sirin et al., <em>Protein Science</em> (2016)</a> · <a href="https://github.com/sarahsirin/AB-Bind-Database">AB-Bind source data</a></p>
+</div>
+</section>
+<section id="materials-variables-and-tools" class="slide level2 text-slide">
+<h2>Materials · Variables and tools</h2>
+<div class="two-up">
+<div class="question">
+<div class="subhead" role="heading" aria-level="3">
+Data we used
+</div>
+<ul>
+<li><strong>Experimental ΔΔG</strong> (kcal/mol) for each mutation</li>
+<li><strong>Mutation:</strong> complex (PDB ID), chain, position, original and new amino acid</li>
+<li><strong>Assay pH</strong> and <strong>PDB pH</strong></li>
+<li><strong>Predicted ΔΔG</strong> from six methods: FoldX, Rosetta, Discovery Studio, STATIUM, dFIRE and DDFIRE</li>
+</ul>
+</div>
+<div class="question">
+<div class="subhead" role="heading" aria-level="3">
+Tools and code
+</div>
+<ul>
+<li><strong>R</strong>, tidyverse and Quarto</li>
+<li>One Quarto file per step: load, clean, augment, describe, then the analyses</li>
+<li><strong>Git and GitHub</strong> for shared work in <code>group_10_project</code></li>
+<li>Entries without an antibody–antigen interface were removed after checking the PDB entries</li>
+</ul>
+</div>
 </div>
 </section>
 <section id="methods-from-raw-files-to-analysis-data" class="slide level2 text-slide">
@@ -1358,7 +1411,7 @@ Add mutation features
 </section>
 <section id="results-1-predictions-showed-wide-scatter" class="slide level2">
 <h2>Results 1 · Predictions showed wide scatter</h2>
-<p>With good predictions, the points would sit close to a line. Here they are quite spread out.</p>
+<p>Points are <strong>widely spread</strong>, so predictions are weak.</p>
 <div class="figure wide-figure">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1368,13 +1421,17 @@ Add mutation features
 </div>
 </div>
 <div class="muted figure-note">
-<p>Each panel is one prediction method. In the experimental data, 26 values were recorded at +8 kcal/mol.</p>
+<ul>
+<li>Each dot is one mutation. A good method would keep dots <strong>close to the line</strong>.</li>
+<li><strong>Flat row (26 values):</strong> binding became too weak to measure, so 8 kcal/mol means <strong>8 or more</strong>.</li>
+</ul>
 </div>
 </section>
 <section id="results-1-the-methods-ranked-mutations-weakly" class="slide level2">
 <h2>Results 1 · The methods ranked mutations weakly</h2>
-<p>Can the methods put mutations in the right order? Spearman: 1 = perfectly, 0 = no relationship.</p>
+<p>Can the methods rank mutations correctly? <strong>1 = perfect, 0 = no relationship.</strong></p>
 <div class="figure-layout">
+<div class="figure-column">
 <div class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1383,13 +1440,26 @@ Add mutation features
 </figure>
 </div>
 </div>
+<div class="muted figure-note">
+<ul>
+<li><strong>Dot</strong> = Spearman score. <strong>Bar</strong> = 95% confidence interval (uncertainty).</li>
+<li><strong>Further right</strong> = better ranking.</li>
+</ul>
+</div>
+</div>
 <div class="figure-aside">
 <div class="value">
 <p>0.32</p>
 </div>
-<p>Discovery Studio had the highest observed Spearman correlation. FoldX followed at <strong>0.27</strong>.</p>
-<div class="note-line muted">
-<p>The highest observed R² was about 7% (FoldX).</p>
+<p><strong>Discovery Studio</strong> is highest, then FoldX (<strong>0.27</strong>).</p>
+<div class="note-line">
+<p><strong>No clear winner:</strong> their bars overlap.</p>
+</div>
+<div class="note-line">
+<p><strong>All are weak:</strong> FoldX has the highest R², explaining only about 7% of variation.</p>
+</div>
+<div class="note-line">
+<p><strong>Caution:</strong> values come from different assays, some capped at 8.</p>
 </div>
 </div>
 </div>
@@ -1457,6 +1527,32 @@ Adjusted differences
 <p>Adding chemistry improved model fit (p = 0.0018).</p>
 </div>
 </div>
+</div>
+</section>
+<section id="conclusion-what-the-data-tell-us" class="slide level2 text-slide">
+<h2>Conclusion · What the data tell us</h2>
+<div class="two-up">
+<div class="result">
+<div class="subhead" role="heading" aria-level="3">
+Predicting ΔΔG
+</div>
+<div class="value">
+<p>0.32</p>
+</div>
+<p>Highest Spearman correlation (Discovery Studio; FoldX 0.27). All six methods followed the experiment only weakly: the highest R² was about 7%.</p>
+</div>
+<div class="result">
+<div class="subhead" role="heading" aria-level="3">
+Alanine substitutions
+</div>
+<div class="value">
+<p>+0.98 <span class="unit">kcal/mol</span></p>
+</div>
+<p>Aromatic compared with polar residues, adjusted for chain and structure (positive: +0.79). Tryptophan (2.52, n = 12) and tyrosine (1.86, n = 47) had high mean ΔΔG.</p>
+</div>
+</div>
+<div class="note-line muted">
+<p><strong>Limits:</strong> 26 values sit at the +8 kcal/mol cap, and some groups are small (cysteine: one measurement). <strong>Next:</strong> test whether prediction error depends on the chain, and repeat the alanine analysis by pH.</p>
 </div>
 </section>
 <section id="what-did-we-learn" class="slide level2 closing" data-background-color="#17283c">

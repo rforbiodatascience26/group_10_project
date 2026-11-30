@@ -283,37 +283,53 @@ Alanine had the higher median on all three chains. Antigen: **197** to alanine, 
 
 ## Results 1 · Predictions showed wide scatter
 
-With good predictions, the points would sit close to a line. Here they are quite spread out.
+Points are **widely spread**, so predictions are weak.
 
 ::: {.figure .wide-figure}
 ![Six scatterplots showing predicted against experimental ΔΔG with fitted lines.](../results/05_1_plot_predicted_vs_experimental.png)
 :::
 
 ::: {.muted .figure-note}
-Each panel is one prediction method. In the experimental data, 26 values were recorded at +8 kcal/mol.
+- Each dot is one mutation. A good method would keep dots **close to the line**.
+- **Flat row (26 values):** binding became too weak to measure, so 8 kcal/mol means **8 or more**.
 :::
-
 
 ## Results 1 · The methods ranked mutations weakly
 
-Can the methods put mutations in the right order? Spearman: 1 = perfectly, 0 = no relationship.
+Can the methods rank mutations correctly? **1 = perfect, 0 = no relationship.**
 
 ::: {.figure-layout}
+::: {.figure-column}
 ::: {.figure}
 ![Spearman correlations with 95% confidence intervals for the six prediction methods.](../results/05_2_plot_spearman.png)
+:::
+
+::: {.muted .figure-note}
+- **Dot** = Spearman score. **Bar** = 95% confidence interval (uncertainty).
+- **Further right** = better ranking.
+:::
 :::
 
 ::: {.figure-aside}
 ::: {.value}
 0.32
 :::
-Discovery Studio had the highest observed Spearman correlation. FoldX followed at **0.27**.
+**Discovery Studio** is highest, then FoldX (**0.27**).
 
-::: {.note-line .muted}
-The highest observed R² was about 7% (FoldX).
+::: {.note-line}
+**No clear winner:** their bars overlap.
+:::
+
+::: {.note-line}
+**All are weak:** FoldX has the highest R², explaining only about 7% of variation.
+:::
+
+::: {.note-line}
+**Caution:** values come from different assays, some capped at 8.
 :::
 :::
 :::
+
 
 ## Results 2.1 · Tryptophan and tyrosine had high mean ΔΔG
 
