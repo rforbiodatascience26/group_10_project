@@ -117,7 +117,6 @@ comp <- read_csv(
   filter(pdb %in% pull(ab_bind_ab, pdb)) |>
   mutate(
     method = case_when(
-      method == "bASA_all_side" ~ "basa_all_side",
       method == "d_studio_expt_comp" ~ "d_studio",
       method == "dDfire" ~ "ddfire",
       method == "dfire" ~ "dfire",
@@ -130,7 +129,7 @@ comp <- read_csv(
     comp = mean(comp, na.rm = TRUE),
     .by = c(method, pdb, mutation)) |>
   pivot_wider(
-    names_from = method, 
+    names_from = method,
     values_from = comp) |>
   rename(
     d_studio_ddg = d_studio,
@@ -185,7 +184,6 @@ ab_bind_ab <- ab_bind_ab |>
     starts_with("mut_"),
     ddg,
     ends_with("_ddg"),
-    basa_all_side,
     everything(),
   )
 
