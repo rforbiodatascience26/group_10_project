@@ -1,5 +1,5 @@
 ---
-pagetitle: "How do mutations change binding?"
+pagetitle: "How does one mutation change antibody binding?"
 author: "Luis Sebastian Galán, Laura Grenaa Jensen, Taniya Dey and Thota Kanishka Rao"
 format:
   revealjs:
@@ -101,7 +101,11 @@ format:
           </style>
 ---
 
-## How do mutations change binding? {.opening background-color="#17283c"}
+## How does one mutation change antibody binding? {.opening background-color="#17283c"}
+
+::: {.sign}
+A single amino acid change at the antibody–antigen interface can affect binding. **Positive ΔΔG means weaker binding. Negative ΔΔG means stronger binding.**
+:::
 
 ::: {.two-up}
 ::: {.question}
@@ -113,13 +117,11 @@ Do computational scores put mutations in roughly the same order as the experimen
 ::: {.question}
 <div class="subhead" role="heading" aria-level="3">What happens when we substitute alanine?</div>
 
-Which starting residues tend to give the largest changes in binding?
+Which starting amino acids show the largest loss of binding when replaced with alanine? A large loss gives us a clue that the original side chain helped the proteins bind.
+
 :::
 :::
 
-::: {.sign}
-**Positive ΔΔG means weaker binding after mutation.**
-:::
 
 ::: {.credits}
 Group 10 · AB-Bind
@@ -127,33 +129,7 @@ Group 10 · AB-Bind
 Luis Sebastian Galán, Laura Grenaa Jensen, Taniya Dey and Thota Kanishka Rao
 :::
 
-## Introduction · Why do mutations matter for binding? {.text-slide}
-
-::: {.three-up}
-::: {.step}
-<div class="subhead" role="heading" aria-level="3">Antibodies bind antigens</div>
-
-An antibody recognises its target through a binding interface made of amino acids, mainly in its CDR regions.
-:::
-
-::: {.step}
-<div class="subhead" role="heading" aria-level="3">Mutations change binding</div>
-
-A single amino acid change can make binding weaker or stronger. **ΔΔG** measures that change in kcal/mol.
-:::
-
-::: {.step}
-<div class="subhead" role="heading" aria-level="3">Tools predict ΔΔG</div>
-
-Computational methods estimate ΔΔG without new experiments. How well do they match measured values?
-:::
-:::
-
-::: {.note-line}
-**Alanine substitution** removes most of a residue’s side chain. A large positive ΔΔG suggests that the residue mattered for binding.
-:::
-
-## Materials · What’s in AB-Bind? {.text-slide}
+## What’s in AB-Bind? {.text-slide}
 
 ::: {.three-up}
 ::: {.stat}
@@ -176,54 +152,37 @@ Computational methods in our comparison
 :::
 
 ::: {.note-line}
-Each record links a mutation to a complex. Some records contain multiple substitutions.
+Each experimental record links a **complex** and a **mutation** to a measured **ΔΔG**.
+:::
+
+::: {.muted}
+**R and tidyverse** for data analysis · **ggplot2** for plots · **Quarto** for reporting · **GitHub** for collaboration
 :::
 
 ::: {.source}
 [Sirin et al., *Protein Science* (2016)](https://pubmed.ncbi.nlm.nih.gov/26473627/) · [AB-Bind source data](https://github.com/sarahsirin/AB-Bind-Database)
 :::
 
-## Materials · Variables and tools {.text-slide}
 
-::: {.two-up}
-::: {.question}
-<div class="subhead" role="heading" aria-level="3">Data we used</div>
-
-- **Experimental ΔΔG** (kcal/mol) for each mutation
-- **Mutation:** complex (PDB ID), chain, position, original and new amino acid
-- **Assay pH** and **PDB pH**
-- **Predicted ΔΔG** from six methods: FoldX, Rosetta, Discovery Studio, STATIUM, dFIRE and DDFIRE
-:::
-
-::: {.question}
-<div class="subhead" role="heading" aria-level="3">Tools and code</div>
-
-- **R**, tidyverse and Quarto
-- One Quarto file per step: load, clean, augment, describe, then the analyses
-- **Git and GitHub** for shared work in `group_10_project`
-- Entries without an antibody–antigen interface were removed after checking the PDB entries
-:::
-:::
-
-## Methods · From raw files to analysis data {.text-slide}
+## From raw files to analysis data {.text-slide}
 
 ::: {.three-up}
 ::: {.step}
-<div class="subhead" role="heading" aria-level="3">Select mutations</div>
+<div class="subhead" role="heading" aria-level="3">Keep single substitutions</div>
 
-Keep single substitutions in the selected complexes.
+One amino acid change in an antibody–antigen complex.
 :::
 
 ::: {.step}
-<div class="subhead" role="heading" aria-level="3">Match predictions</div>
+<div class="subhead" role="heading" aria-level="3">Match the predictions</div>
 
-Average duplicate predictions within each method. Join by **PDB ID and mutation label**.
+Average duplicate predictions within each method. Join by **PDB ID + mutation label**.
 :::
 
 ::: {.step}
-<div class="subhead" role="heading" aria-level="3">Add mutation features</div>
+<div class="subhead" role="heading" aria-level="3">Label the mutations</div>
 
-Standardise chain labels and identify mutation location, alanine substitutions, and starting-residue chemistry.
+Location (heavy chain, light chain or antigen), change to alanine, and starting-residue chemistry.
 :::
 :::
 
@@ -231,31 +190,35 @@ Standardise chain labels and identify mutation location, alanine substitutions, 
 **+8 kcal/mol is a capped value.** We kept these measurements at the recorded cap.
 :::
 
+::: {.muted .note-line}
+**Prediction comparison** · Use only measurements with predictions from all six methods.
+:::
 
-## Methods · How did we analyse the data? {.text-slide}
+
+## How did we analyse binding changes? {.text-slide}
 
 ::: {.two-up}
 ::: {.question}
-<div class="subhead" role="heading" aria-level="3">1 · Prediction performance</div>
+<div class="subhead" role="heading" aria-level="3">1 · Predictions vs. experiments</div>
 
-- **Spearman correlation** to compare predicted and experimental rankings
-- **Linear regression and R²** to assess how much variation each method explained
+**Spearman correlation** · Do predictions and measurements rank the mutations similarly?
 
-We used the same measurements for all six methods.
+**Linear regression and R²** · How much of the experimental variation does the fitted line explain?
+
 :::
 
 ::: {.question}
 <div class="subhead" role="heading" aria-level="3">2 · Alanine substitutions</div>
 
-- **Means and 95% confidence intervals** by starting amino acid
-- **One-way ANOVA** to compare chemical groups
-- **Nested-model F-tests** to assess chemistry after adjustment and test interactions
-- **Pairwise comparisons** with Holm-adjusted p-values
+- **Mean ΔΔG and 95% confidence intervals** for each starting amino acid
+- **One-way ANOVA** to test whether mean ΔΔG differed among chemical groups
+- **Nested-model F-tests** to test whether chemistry improved the model after accounting for location and complex (PDB ID), and whether group differences varied by location or complex
+- **Pairwise comparisons** to identify which groups differed, with Holm-adjusted p-values
 :::
 :::
 
 
-## Describe · What did the data look like?
+## What did the cleaned data look like?
 
 **542 measurements · 540 variants · 23 complexes**
 
@@ -275,13 +238,13 @@ We used the same measurements for all six methods.
 ![Experimental ΔΔG distributions for alanine and other substitutions on the heavy chain, light chain and antigen.](../results/04_2_plot_ddg_by_chain.png)
 
 ::: {.muted .figure-note}
-Alanine had the higher median on all three chains. Antigen: **197** to alanine, **40** to others.
+Alanine had the higher median at all three locations. Antigen: **197** to alanine, **40** to others.
 :::
 :::
 
 :::
 
-## Results 1 · Predictions showed wide scatter
+## Predicted and measured ΔΔG · Predicted showed wide scatter.
 
 Points are **widely spread**, so predictions are weak.
 
@@ -294,7 +257,7 @@ Points are **widely spread**, so predictions are weak.
 - **Flat row (26 values):** binding became too weak to measure, so 8 kcal/mol means **8 or more**.
 :::
 
-## Results 1 · The methods ranked mutations weakly
+## Predicted and measured ΔΔG · The methods ranked mutations weakly
 
 Can the methods rank mutations correctly? **1 = perfect, 0 = no relationship.**
 
@@ -314,11 +277,9 @@ Can the methods rank mutations correctly? **1 = perfect, 0 = no relationship.**
 ::: {.value}
 0.32
 :::
+
 **Discovery Studio** is highest, then FoldX (**0.27**).
 
-::: {.note-line}
-**No clear winner:** their bars overlap.
-:::
 
 ::: {.note-line}
 **All are weak:** FoldX has the highest R², explaining only about 7% of variation.
@@ -331,78 +292,81 @@ Can the methods rank mutations correctly? **1 = perfect, 0 = no relationship.**
 :::
 
 
-## Results 2.1 · Tryptophan and tyrosine had high mean ΔΔG
+## Alanine substitution · Tryptophan and tyrosine had high mean ΔΔG
 
 ::: {.figure-layout}
+::: {.figure-column}
 ::: {.figure}
-![Mean experimental ΔΔG by starting amino acid for alanine substitutions, with confidence intervals and point sizes showing measurement counts.](../results/06_1_plot_ala_mean_ddg.png)
+![Mean experimental ΔΔG by starting amino acid for substitutions to alanine. Point size shows the measurement count and bars show 95% confidence intervals.](../results/06_1_plot_ala_mean_ddg.png)
+:::
+
+::: {.muted .figure-note}
+Dot size shows the number of measurements. Bars show 95% confidence intervals.
+:::
 :::
 
 ::: {.figure-aside}
-**Tryptophan** · 2.52 kcal/mol (n = 12)
+::: {.residue}
+**Tryptophan (W)**
 
-**Tyrosine** · 1.86 kcal/mol (n = 47)
+::: {.value}
++2.52 <span class="unit">kcal/mol</span>
+:::
 
-::: {.note-line .muted}
-Cysteine had the highest observed mean, based on one measurement.
+12 measurements
+:::
+
+::: {.residue}
+**Tyrosine (Y)**
+
+::: {.value}
++1.86 <span class="unit">kcal/mol</span>
+:::
+
+47 measurements
+:::
+
+::: {.note-line}
+Both are **aromatic**. Cysteine (C) was highest, with just one measurement.
 :::
 :::
 :::
 
-
-## Results 2.2 · Chemical groups differed after adjustment
+## Alanine substitution · Chemical groups differed after adjustment
 
 ::: {.figure-layout}
+::: {.figure-column}
 ::: {.figure}
-![Experimental ΔΔG for alanine substitutions by chemical group, split by mutation location.](../results/06_2_plot_ala_chemistry_by_location.png)
+![Observed experimental ΔΔG by starting-residue chemistry, shown separately for the heavy chain, light chain and antigen.](../results/06_2_plot_ala_chemistry_by_location.png)
+:::
+
+::: {.muted .figure-note}
+Observed measurements by location. The heavy chain had no hydrophobic-to-alanine measurements.
+:::
 :::
 
 ::: {.figure-aside .results-table}
-<div class="subhead" role="heading" aria-level="3">Adjusted differences</div>
+<div class="subhead" role="heading" aria-level="3">Adjusted differences vs. polar</div>
 
-| Compared with polar | ΔΔG difference | Holm p |
-|:--------------------|---------------:|-------:|
-| Aromatic | +0.98 | 0.0014 |
-| Positive | +0.79 | 0.028 |
+| Starting group | ΔΔG (kcal/mol) | Holm p |
+|:---------------|---------------:|-------:|
+| **Aromatic** | **+0.98** | **0.0014** |
+| Positively charged | +0.79 | 0.028 |
 
 ::: {.muted}
-Mean differences in kcal/mol, adjusted for chain location and PDB ID.
+Differences in mean ΔΔG after adjustment for location and PDB ID.
+:::
+
+::: {.note-line}
+The overall test suggested differences varied by location. Evidence for variation across complexes was unclear.
 :::
 
 ::: {.note-line .muted}
-Adding chemistry improved model fit (p = 0.0018).
+Four measurements were recorded at +8 kcal/mol. Their exact ΔΔG is unknown.
 :::
 :::
 :::
 
-## Conclusion · What the data tell us {.text-slide}
-
-::: {.two-up}
-::: {.result}
-<div class="subhead" role="heading" aria-level="3">Predicting ΔΔG</div>
-
-::: {.value}
-0.32
-:::
-
-Highest Spearman correlation (Discovery Studio; FoldX 0.27). All six methods followed the experiment only weakly: the highest R² was about 7%.
-:::
-
-::: {.result}
-<div class="subhead" role="heading" aria-level="3">Alanine substitutions</div>
-
-::: {.value}
-+0.98 <span class="unit">kcal/mol</span>
-:::
-
-Aromatic compared with polar residues, adjusted for chain and structure (positive: +0.79). Tryptophan (2.52, n = 12) and tyrosine (1.86, n = 47) had high mean ΔΔG.
-:::
-:::
-
-::: {.note-line .muted}
-
-**Limits:** 26 values sit at the +8 kcal/mol cap, and some groups are small (cysteine: one measurement). **Next:** test whether prediction error depends on the chain, and repeat the alanine analysis by pH.
-:::
 
 ## What did we learn? {.closing background-color="#17283c"}
 
@@ -410,13 +374,16 @@ Aromatic compared with polar residues, adjusted for chain and structure (positiv
 ::: {.question}
 <div class="subhead" role="heading" aria-level="3">Can we predict the ranking?</div>
 
-The six methods picked up some of the pattern. Even the highest observed rank correlation was only **0.32**.
+**0.32** was the highest Spearman correlation, from Discovery Studio. Overall, the predicted rankings agreed only weakly with the experiments.
+
 :::
+
 
 ::: {.question}
 <div class="subhead" role="heading" aria-level="3">What happens when we substitute alanine?</div>
 
-Aromatic-to-alanine substitutions had about **1 kcal/mol higher mean ΔΔG** than polar-to-alanine substitutions after adjustment.
+**About 1 kcal/mol higher mean ΔΔG** for aromatic-to-alanine than for polar-to-alanine substitutions, after accounting for mutation location and complex.
+
 :::
 :::
 
