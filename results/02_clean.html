@@ -248,51 +248,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(pdb <span class="sc">%in%</span> <span class="fu">pull</span>(ab_bind_ab, pdb)) <span class="sc">|&gt;</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="fu">case_when</span>(</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"bASA_all_side"</span> <span class="sc">~</span> <span class="st">"basa_all_side"</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"d_studio_expt_comp"</span> <span class="sc">~</span> <span class="st">"d_studio"</span>,</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"dDfire"</span> <span class="sc">~</span> <span class="st">"ddfire"</span>,</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"dfire"</span> <span class="sc">~</span> <span class="st">"dfire"</span>,</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"foldX_IE"</span> <span class="sc">~</span> <span class="st">"foldx"</span>,</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"rosetta_expt_comp"</span> <span class="sc">~</span> <span class="st">"rosetta"</span>,</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"statium_expt_comp"</span> <span class="sc">~</span> <span class="st">"statium"</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">comp =</span> <span class="fu">mean</span>(comp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> <span class="fu">c</span>(method, pdb, mutation)) <span class="sc">|&gt;</span></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> method, </span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> comp) <span class="sc">|&gt;</span></span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">d_studio_ddg =</span> d_studio,</span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">ddfire_ddg =</span> ddfire,</span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">dfire_ddg =</span> dfire,</span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">foldx_ddg =</span> foldx,</span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">rosetta_ddg =</span> rosetta,</span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">statium_ddg =</span> statium</span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>ab_bind_ab <span class="ot">&lt;-</span> ab_bind_ab <span class="sc">|&gt;</span></span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(comp, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"pdb"</span>, <span class="st">"mutation"</span>))</span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>ab_bind_ab</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"d_studio_expt_comp"</span> <span class="sc">~</span> <span class="st">"d_studio"</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"dDfire"</span> <span class="sc">~</span> <span class="st">"ddfire"</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"dfire"</span> <span class="sc">~</span> <span class="st">"dfire"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"foldX_IE"</span> <span class="sc">~</span> <span class="st">"foldx"</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"rosetta_expt_comp"</span> <span class="sc">~</span> <span class="st">"rosetta"</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>      method <span class="sc">==</span> <span class="st">"statium_expt_comp"</span> <span class="sc">~</span> <span class="st">"statium"</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">comp =</span> <span class="fu">mean</span>(comp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> <span class="fu">c</span>(method, pdb, mutation)) <span class="sc">|&gt;</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> method,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> comp) <span class="sc">|&gt;</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">d_studio_ddg =</span> d_studio,</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">ddfire_ddg =</span> ddfire,</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">dfire_ddg =</span> dfire,</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">foldx_ddg =</span> foldx,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">rosetta_ddg =</span> rosetta,</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">statium_ddg =</span> statium</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>ab_bind_ab <span class="ot">&lt;-</span> ab_bind_ab <span class="sc">|&gt;</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(comp, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"pdb"</span>, <span class="st">"mutation"</span>))</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>ab_bind_ab</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 542 × 14
-   pdb   partners mutation   ddg assay_name heavy light basa_all_side
-   &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt; &lt;chr&gt;         &lt;dbl&gt;
- 1 1BJ1  HL_VW    V:F17A    0    SPR        H     L             14.4 
- 2 1BJ1  HL_VW    V:Y21A    0    SPR        H     L             11.6 
- 3 1BJ1  HL_VW    W:E93A    0.82 SPR        H     L             15.2 
- 4 1BJ1  HL_VW    W:G88A    2.76 SPR        H     L             -6.4 
- 5 1BJ1  HL_VW    W:G92A    3.69 SPR        H     L              3   
- 6 1BJ1  HL_VW    W:H86A    0    SPR        H     L             13   
- 7 1BJ1  HL_VW    W:H90A    0    SPR        H     L             31   
- 8 1BJ1  HL_VW    W:I80A    0.82 SPR        H     L              0.05
- 9 1BJ1  HL_VW    W:I83A    3.69 SPR        H     L             14.6 
-10 1BJ1  HL_VW    W:I91A    0.41 SPR        H     L             10   
+   pdb   partners mutation   ddg assay_name heavy light  `NA` d_studio_ddg
+   &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt; &lt;chr&gt; &lt;dbl&gt;        &lt;dbl&gt;
+ 1 1BJ1  HL_VW    V:F17A    0    SPR        H     L     14.4          1.22
+ 2 1BJ1  HL_VW    V:Y21A    0    SPR        H     L     11.6          0.41
+ 3 1BJ1  HL_VW    W:E93A    0.82 SPR        H     L     15.2          0.44
+ 4 1BJ1  HL_VW    W:G88A    2.76 SPR        H     L     -6.4          2.99
+ 5 1BJ1  HL_VW    W:G92A    3.69 SPR        H     L      3            8.9 
+ 6 1BJ1  HL_VW    W:H86A    0    SPR        H     L     13            0.5 
+ 7 1BJ1  HL_VW    W:H90A    0    SPR        H     L     31            3.06
+ 8 1BJ1  HL_VW    W:I80A    0.82 SPR        H     L      0.05         0.13
+ 9 1BJ1  HL_VW    W:I83A    3.69 SPR        H     L     14.6          1.41
+10 1BJ1  HL_VW    W:I91A    0.41 SPR        H     L     10            2.39
 # ℹ 532 more rows
-# ℹ 6 more variables: d_studio_ddg &lt;dbl&gt;, ddfire_ddg &lt;dbl&gt;, dfire_ddg &lt;dbl&gt;,
-#   foldx_ddg &lt;dbl&gt;, rosetta_ddg &lt;dbl&gt;, statium_ddg &lt;dbl&gt;</code></pre>
+# ℹ 5 more variables: ddfire_ddg &lt;dbl&gt;, dfire_ddg &lt;dbl&gt;, foldx_ddg &lt;dbl&gt;,
+#   rosetta_ddg &lt;dbl&gt;, statium_ddg &lt;dbl&gt;</code></pre>
 </div>
 </div>
 </section>
@@ -313,21 +312,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>ab_bind_ab</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 542 × 12
-   pdb   mutation   ddg assay_name basa_all_side d_studio_ddg ddfire_ddg
-   &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;              &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;
- 1 1BJ1  V:F17A    0    SPR                14.4          1.22      1.23 
- 2 1BJ1  V:Y21A    0    SPR                11.6          0.41      0.263
- 3 1BJ1  W:E93A    0.82 SPR                15.2          0.44      0.162
- 4 1BJ1  W:G88A    2.76 SPR                -6.4          2.99     -0.865
- 5 1BJ1  W:G92A    3.69 SPR                 3            8.9       0.858
- 6 1BJ1  W:H86A    0    SPR                13            0.5       1.03 
- 7 1BJ1  W:H90A    0    SPR                31            3.06      2.18 
- 8 1BJ1  W:I80A    0.82 SPR                 0.05         0.13      0.336
- 9 1BJ1  W:I83A    3.69 SPR                14.6          1.41      0.957
-10 1BJ1  W:I91A    0.41 SPR                10            2.39      0.984
+   pdb   mutation   ddg assay_name  `NA` d_studio_ddg ddfire_ddg dfire_ddg
+   &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;
+ 1 1BJ1  V:F17A    0    SPR        14.4          1.22      1.23      1.10 
+ 2 1BJ1  V:Y21A    0    SPR        11.6          0.41      0.263     0.337
+ 3 1BJ1  W:E93A    0.82 SPR        15.2          0.44      0.162     0.076
+ 4 1BJ1  W:G88A    2.76 SPR        -6.4          2.99     -0.865    -0.605
+ 5 1BJ1  W:G92A    3.69 SPR         3            8.9       0.858     0.779
+ 6 1BJ1  W:H86A    0    SPR        13            0.5       1.03      0.55 
+ 7 1BJ1  W:H90A    0    SPR        31            3.06      2.18      1.76 
+ 8 1BJ1  W:I80A    0.82 SPR         0.05         0.13      0.336     0.287
+ 9 1BJ1  W:I83A    3.69 SPR        14.6          1.41      0.957     1.10 
+10 1BJ1  W:I91A    0.41 SPR        10            2.39      0.984     0.783
 # ℹ 532 more rows
-# ℹ 5 more variables: dfire_ddg &lt;dbl&gt;, foldx_ddg &lt;dbl&gt;, rosetta_ddg &lt;dbl&gt;,
-#   statium_ddg &lt;dbl&gt;, antigen_chains &lt;chr&gt;</code></pre>
+# ℹ 4 more variables: foldx_ddg &lt;dbl&gt;, rosetta_ddg &lt;dbl&gt;, statium_ddg &lt;dbl&gt;,
+#   antigen_chains &lt;chr&gt;</code></pre>
 </div>
 </div>
 </section>
@@ -346,20 +345,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>ab_bind_ab</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 542 × 15
-   pdb     ddg assay_name basa_all_side d_studio_ddg ddfire_ddg dfire_ddg
-   &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;              &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;
- 1 1BJ1   0    SPR                14.4          1.22      1.23      1.10 
- 2 1BJ1   0    SPR                11.6          0.41      0.263     0.337
- 3 1BJ1   0.82 SPR                15.2          0.44      0.162     0.076
- 4 1BJ1   2.76 SPR                -6.4          2.99     -0.865    -0.605
- 5 1BJ1   3.69 SPR                 3            8.9       0.858     0.779
- 6 1BJ1   0    SPR                13            0.5       1.03      0.55 
- 7 1BJ1   0    SPR                31            3.06      2.18      1.76 
- 8 1BJ1   0.82 SPR                 0.05         0.13      0.336     0.287
- 9 1BJ1   3.69 SPR                14.6          1.41      0.957     1.10 
-10 1BJ1   0.41 SPR                10            2.39      0.984     0.783
+   pdb     ddg assay_name  `NA` d_studio_ddg ddfire_ddg dfire_ddg foldx_ddg
+   &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+ 1 1BJ1   0    SPR        14.4          1.22      1.23      1.10      0.755
+ 2 1BJ1   0    SPR        11.6          0.41      0.263     0.337     0.053
+ 3 1BJ1   0.82 SPR        15.2          0.44      0.162     0.076     0.232
+ 4 1BJ1   2.76 SPR        -6.4          2.99     -0.865    -0.605     6.43 
+ 5 1BJ1   3.69 SPR         3            8.9       0.858     0.779    14.1  
+ 6 1BJ1   0    SPR        13            0.5       1.03      0.55      1.32 
+ 7 1BJ1   0    SPR        31            3.06      2.18      1.76      1.93 
+ 8 1BJ1   0.82 SPR         0.05         0.13      0.336     0.287     0.108
+ 9 1BJ1   3.69 SPR        14.6          1.41      0.957     1.10      0.411
+10 1BJ1   0.41 SPR        10            2.39      0.984     0.783     0.868
 # ℹ 532 more rows
-# ℹ 8 more variables: foldx_ddg &lt;dbl&gt;, rosetta_ddg &lt;dbl&gt;, statium_ddg &lt;dbl&gt;,
+# ℹ 7 more variables: rosetta_ddg &lt;dbl&gt;, statium_ddg &lt;dbl&gt;,
 #   antigen_chains &lt;chr&gt;, mut_chain &lt;chr&gt;, mut_position &lt;chr&gt;, mut_from &lt;chr&gt;,
 #   mut_to &lt;chr&gt;</code></pre>
 </div>
@@ -374,11 +373,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">starts_with</span>(<span class="st">"mut_"</span>),</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    ddg,</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ends_with</span>(<span class="st">"_ddg"</span>),</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    basa_all_side,</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">everything</span>(),</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>ab_bind_ab</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">everything</span>(),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>ab_bind_ab</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 542 × 15
    pdb   mut_chain mut_position mut_from mut_to   ddg d_studio_ddg ddfire_ddg
@@ -395,8 +393,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 10 1BJ1  W         91           I        A       0.41         2.39      0.984
 # ℹ 532 more rows
 # ℹ 7 more variables: dfire_ddg &lt;dbl&gt;, foldx_ddg &lt;dbl&gt;, rosetta_ddg &lt;dbl&gt;,
-#   statium_ddg &lt;dbl&gt;, basa_all_side &lt;dbl&gt;, assay_name &lt;chr&gt;,
-#   antigen_chains &lt;chr&gt;</code></pre>
+#   statium_ddg &lt;dbl&gt;, assay_name &lt;chr&gt;, `NA` &lt;dbl&gt;, antigen_chains &lt;chr&gt;</code></pre>
 </div>
 </div>
 </section>

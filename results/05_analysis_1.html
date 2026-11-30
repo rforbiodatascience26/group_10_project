@@ -69,6 +69,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="05_analysis_1_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="05_analysis_1_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -121,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"here"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>here() starts at /net/pupil1/home/people/s263756/projects/group_10_project</code></pre>
+<pre><code>here() starts at /net/pupil1/home/people/s235427/projects/group_10_project</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"broom"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -167,7 +196,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="capped-experimental-values" class="level2">
 <h2 class="anchored" data-anchor-id="capped-experimental-values">Capped experimental values</h2>
-<p>Some mutations weaken binding so much that the change can no longer be measured. In AB-Bind, these mutations are given a ΔΔG of exactly 8 kcal/mol, so a value of 8 really means “8 or more”. Before comparing the methods, we check how many of these capped values there are and where they come from.</p>
+<p>Some mutations weaken binding so much that the change can no longer be measured. In AB-Bind, these mutations are given a <span class="math inline">\(\Delta \Delta G\)</span> of exactly 8 kcal/mol, so a value of 8 really means “8 or more”. Before comparing the methods, we check how many of these capped values there are and where they come from.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>dat_capped <span class="ot">&lt;-</span> dat_complete <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(ddg <span class="sc">&gt;=</span> <span class="dv">8</span>)</span>
@@ -228,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="fig-05-1-predicted-vs-experimental" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-05-1-predicted-vs-experimental-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="05_analysis_1_files/figure-html/fig-05-1-predicted-vs-experimental-1.png" class="img-fluid figure-img" width="1248">
+<img src="05_analysis_1_files/figure-html/fig-05-1-predicted-vs-experimental-1.svg" class="img-fluid figure-img" width="1248">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-05-1-predicted-vs-experimental-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Predicted vs.&nbsp;experimental ΔΔG for each computational method
@@ -242,7 +271,7 @@ Figure&nbsp;1: Predicted vs.&nbsp;experimental ΔΔG for each computational meth
 <h2 class="anchored" data-anchor-id="fitting-one-model-per-method">Fitting one model per method</h2>
 <p>We fit a linear model, <code>ddg ~ predicted_ddg</code>, for each method using <code>nest()</code> and <code>map()</code>. From each model we take the slope, its p-value and the R squared, which tells us how much of the variation in experimental ΔΔG the method explains.</p>
 <p>We also calculate the Spearman correlation. Spearman does not look at how close the predicted values are, only at whether the method puts the mutations in the right order. That is useful in practice: when improving an antibody, you mainly want to know which mutations to test first.</p>
-<p>To show how certain each correlation is, we add a 95% confidence interval. We use the Fisher z-transformation with the variance 1.06 / (n - 3), which is the version recommended for Spearman correlations (Fieller, Hartley and Pearson, 1957).</p>
+<p>To show how certain each correlation is, we add a 95% confidence interval. We use the Fisher z-transformation with the variance <span class="math inline">\(\frac{1.06}{n - 3}\)</span>, which is the version recommended for Spearman correlations (Fieller, Hartley and Pearson, 1957).</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> dat_pred <span class="sc">|&gt;</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(method) <span class="sc">|&gt;</span></span>
@@ -321,7 +350,7 @@ Figure&nbsp;1: Predicted vs.&nbsp;experimental ΔΔG for each computational meth
 <div id="fig-05-2-spearman" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-05-2-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="05_analysis_1_files/figure-html/fig-05-2-spearman-1.png" class="img-fluid figure-img" width="672">
+<img src="05_analysis_1_files/figure-html/fig-05-2-spearman-1.svg" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-05-2-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Spearman correlation between predicted and experimental ΔΔG with 95% confidence intervals
@@ -333,8 +362,8 @@ Figure&nbsp;2: Spearman correlation between predicted and experimental ΔΔG wit
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>All six methods point in the right direction: mutations with a higher predicted ΔΔG also tend to have a higher experimental ΔΔG, and every slope is significant. Still, the predictions are weak. No method explains more than 8% of the variation in experimental ΔΔG.</p>
-<p>Discovery Studio (d_studio) is best at ranking the mutations (Spearman 0.32), closely followed by FoldX (0.27). Their confidence intervals overlap, so we cannot say that one is clearly better than the other. Statium does worst, and its confidence interval almost reaches zero.</p>
+<p>All six methods point in the right direction: mutations with a higher predicted <span class="math inline">\(\Delta \Delta G\)</span> also tend to have a higher experimental <span class="math inline">\(\Delta \Delta G\)</span>, and every slope is significant. Still, the predictions are weak. No method explains more than 8% of the variation in experimental <span class="math inline">\(\Delta \Delta G\)</span>.</p>
+<p>Discovery Studio (<code>d_studio</code>) is best at ranking the mutations (Spearman 0.32), closely followed by FoldX (0.27). Their confidence intervals overlap, so we cannot say that one is clearly better than the other. Statium does worst, and its confidence interval almost reaches zero.</p>
 <p>One thing to keep in mind is the 26 capped values. Because they all have the same value, they count as ties, and ties pull the Spearman correlation slightly towards zero. This does not change our conclusions, but the methods may rank the mutations a little better than these numbers suggest.</p>
 </section>
 
