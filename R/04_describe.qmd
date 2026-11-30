@@ -118,7 +118,54 @@ ggsave(
 )
 ```
 
-## Experimental ΔΔG by chain
+
+## Predictions for records assigned +8 kcal/mol
+
+We looked at what the six methods predicted for records where AB-Bind assigned
+an experimental $\Delta \Delta G$ of +8 kcal/mol because binding could not be
+detected. Each dot shows one prediction, and the dashed line marks the assigned
+value.
+
+```{r}
+#| label: fig-04-capped-predictions
+#| fig-width: 9
+#| fig-height: 4.5
+
+capped_predictions <- dat_aug |>
+  filter(ddg == 8) |>
+  select(
+    `Discovery Studio` = d_studio_ddg,
+    DDFIRE = ddfire_ddg,
+    dFIRE = dfire_ddg,
+    FoldX = foldx_ddg,
+    Rosetta = rosetta_ddg,
+    STATIUM = statium_ddg
+  ) |>
+  drop_na() |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "method",
+    values_to = "predicted_ddg"
+  )
+
+ggplot(capped_predictions, aes(x = predicted_ddg, y = method)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0, height = 0.1) +
+  geom_vline(xintercept = 8, linetype = "dashed") +
+  labs(
+    x = "Predicted ΔΔG (reported scale)",
+    y = NULL,
+    caption = "The dashed line marks the +8 kcal/mol value assigned by AB-Bind."
+  ) +
+  theme_minimal()
+```
+
+Most predictions clustered near zero, although a few were much higher. FoldX gave
+the highest individual prediction. Since the exact experimental $\Delta \Delta G$ 
+values are unknown, we can describe how the predictions were spread out, but we 
+can’t tell how far they were from the true values.
+
+## Experimental $\Delta \Delta G$ by chain
 
 We repeat the alanine comparison using experimental $\Delta \Delta G$ only, with
 separate panels for the heavy chain, light chain, and antigen. Each
@@ -149,4 +196,5 @@ ggsave(
   dpi = 300
 )
 ```
+
 
